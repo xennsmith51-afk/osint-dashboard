@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Dashboard</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        .card {
+            background: #1f1f1f;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 700px;
+        }
+
+        h1 {
+            color: #4ea3ff;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 16px;
+            color: #6ab7ff;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #444;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Device Dashboard</h1>
+
+    <div id="results">
+        Loading...
+    </div>
+</div>
+
+<script>
+
+async function load() {
+
+    const response = await fetch("/api/device");
+    const data = await response.json();
+
+    document.getElementById("results").innerHTML = `
+        <label>🌍 Public IP</label>
+        ${data.ip}
+
+        <label>🏙️ City</label>
+        ${data.city}
+
+        <label>📍 Region</label>
+        ${data.region}
+
+        <label>🇺🇸 Country</label>
+        ${data.country}
+
+        <label>🌐 ISP / Organization</label>
+        ${data.org}
+
+        <label>🕒 Time Zone</label>
+        ${data.timezone}
+
+        <hr>
+
+        <label>💻 Browser</label>
+        ${navigator.userAgent}
+
+        <label>🖥️ Platform</label>
+        ${navigator.platform}
+
+        <label>🌐 Language</label>
+        ${navigator.language}
+
+        <label>🧠 CPU Cores</label>
+        ${navigator.hardwareConcurrency}
+
+        <label>💾 Device Memory</label>
+        ${navigator.deviceMemory || "Unavailable"} GB
+
+        <label>🖼️ Screen Resolution</label>
+        ${screen.width} × ${screen.height}
+    `;
+}
+
+load();
+
+</script>
+</body>
+
+<div id="tsparticles"></div>
+</html>
+<!DOCTYPE html>
+<html>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>> <title>OSINT Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <h1>IP Scanner</h1>
+
+   
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
